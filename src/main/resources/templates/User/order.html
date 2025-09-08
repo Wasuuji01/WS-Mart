@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <section>
+    
+    <div class="container p-5"> 
+        <form action="/user/save-order" method="post"> 
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-center fs-2 fw-bold bg-info">Fill Order Details</p>
+                    <hr>
+                    <div class="shadow-lg p-5 mb-5 bg-body-tertiary rounded">
+                        <!-- <form> -->
+                            <div class="mb-5 row">
+                                <hr>
+                                <input type="text" name="firstName" placeholder="First Name" class="form-control col" required>
+                                <input type="text" name="lastName" placeholder="Last Name" class="form-control col ms-3" required>
+                            </div>
+
+                            <div class="mb-5 row">
+                                <input type="email" name="email" placeholder="Email" class="form-control col" required>
+                                <input type="text" name="mobileNo" placeholder="Mobile Number" class="form-control col ms-3" required>
+                            </div>
+
+                            <div class="mb-5 row">
+                                <input type="text" name="address" placeholder="Address" class="form-control col" required>
+                                <input type="text" name="city" placeholder="City" class="form-control col ms-3" required>
+                            </div>
+
+                            <div class="row">
+                                <input type="text" name="state" placeholder="State" class="form-control col" required>
+                                <input type="number" name="pincode" placeholder="Pincode" class="form-control col ms-3" required>
+                            </div>
+                        <!-- </form> -->
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <p class="text-center fs-2 fw-bold bg-info">Payment Type</p>
+                    <hr>
+                    <div class="card">
+                        <div class="card-body">
+                                <table class="table table-borderless">
+                                    <tbody>
+                                        <tr>
+                                            <td>Sub Total</td>
+                                            <td>:</td>
+                                            <td>&#8377; [[${orderPrice}]]</td>
+                                        </tr>    
+                                        <tr>
+                                            <td>Delivery Charge</td>
+                                            <td>:</td>
+                                            <td>&#8377; 249.99</td>
+                                        </tr>    
+                                        <tr>    
+                                            <td>Tax</td>
+                                            <td>:</td>
+                                            <td>&#8377; 49.99</td>
+                                        </tr>
+                                        <tr class="border-top">    
+                                            <td>Grand Total</td>
+                                            <td>:</td>
+                                            <td>&#8377; [[${totalOrderPrice}]]</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>    
+                    <div class="card shadow-lg p-3 mb-5 bg-body-tertiary rounded mt-2">
+                        <div class="card-body">
+                        <!-- <form action=""> -->
+                            <div class="mb-3 mt-2">
+                                <label class="form-label fw-bold text-info">Select Payment Type</label>
+                                <select class="form-control" name="paymentType">
+                                    <option value="">--Select--</option>
+                                    <option value="COD">Cash On Delivery</option>
+                                    <option value="ONLINE">Online Payment</option>
+                                </select>
+                            </div>
+
+                            <button  
+                            class="btn bg-info text-white col-md-12">Place Order</button>
+                        <!-- </form> -->
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </form>
+    </div>
+    </section>
+</body>
+</html>
